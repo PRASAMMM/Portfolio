@@ -93,6 +93,20 @@ h1.ne i{font-style:normal;color:var(--blue);font-size:.72em;margin:0 .14em}
 .note{font-size:14px;color:var(--mute);margin:4px 0 0}
 .soft{color:var(--mute);font-style:italic}
 
+.mapwrap{max-width:480px;margin:clamp(30px,5vw,44px) auto 0}
+.mapcard{display:block;border:1px solid var(--sil);background:#EEECE6;color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .25s ease}
+.mapcard:hover{border-color:var(--ink)}
+.mapframe{position:relative;height:185px;background:radial-gradient(circle at 50% 45%,#F4F2EC,#E8E4DC)}
+.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.78) contrast(.96)}
+.mapcover{position:absolute;inset:0}
+.mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 15px;border-top:1px solid var(--hair);background:var(--bg);font-size:14px;text-align:left}
+.mapbar>span:first-child{color:var(--mute)}
+.mapgo{color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--sil)}
+.mapcard:hover .mapgo{border-bottom-color:var(--ink)}
+.mapalts{margin:9px 0 0;font-size:13px;color:var(--mute);display:flex;justify-content:center;gap:10px}
+.mapalts a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--hair)}
+.mapalts a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
 .clock{display:flex;justify-content:center;gap:clamp(18px,5vw,48px);margin-top:clamp(44px,7vw,64px)}
 .clock div{min-width:3.2em}
 .clock b{display:block;font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(44px,9vw,72px);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -226,18 +240,36 @@ footer{text-align:center;padding:40px 16px 90px}
     </div>
     <div>
       <p class="lab"><span class="en">Time</span><span class="ne">समय</span></p>
-      <p class="val en">Evening</p>
-      <p class="val dev ne">साँझ</p>
-      <p class="note en soft">Shared on WhatsApp once you confirm</p>
-      <p class="note ne soft">पुष्टि गरेपछि WhatsApp मार्फत पठाइनेछ</p>
+      <p class="val en">5:30 PM</p>
+      <p class="val dev ne">साँझ ५:३० बजे</p>
+      <p class="note en">Evening onwards</p>
+      <p class="note ne">५:३० बजेदेखि</p>
     </div>
     <div>
       <p class="lab"><span class="en">Venue</span><span class="ne">स्थान</span></p>
-      <p class="val en">Lalitpur</p>
-      <p class="val dev ne">ललितपुर</p>
-      <p class="note en soft">Shared on WhatsApp once you confirm</p>
-      <p class="note ne soft">पुष्टि गरेपछि WhatsApp मार्फत पठाइनेछ</p>
+      <p class="val en">Alice Conference</p>
+      <p class="val dev ne">एलिस कन्फरेन्स</p>
+      <p class="note en">Bakhundole Road, Lalitpur</p>
+      <p class="note ne">Alice Conference · बखुण्डोल रोड, ललितपुर</p>
     </div>
+  </div>
+
+  <div class="mapwrap">
+    <a class="mapcard" id="map-link" href="https://maps.app.goo.gl/AikQReNskGCrdq6ZA" target="_blank" rel="noopener" aria-label="Open Alice Conference, Bakhundole Road in Maps">
+      <div class="mapframe">
+        <iframe title="Map of Alice Conference, Bakhundole Road" src="https://www.openstreetmap.org/export/embed.html?bbox=85.3140,27.6792,85.3208,27.6841&amp;layer=mapnik&amp;marker=27.6816742,85.3173918" loading="lazy" tabindex="-1"></iframe>
+        <span class="mapcover" aria-hidden="true"></span>
+      </div>
+      <div class="mapbar">
+        <span><span class="en">Alice Conference · Bakhundole Road</span><span class="ne">एलिस कन्फरेन्स · बखुण्डोल रोड</span></span>
+        <span class="mapgo"><span class="en">Open in Maps ↗</span><span class="ne">नक्सामा खोल्नुहोस् ↗</span></span>
+      </div>
+    </a>
+    <p class="mapalts">
+      <a href="https://maps.app.goo.gl/AikQReNskGCrdq6ZA" target="_blank" rel="noopener">Google Maps</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://maps.apple.com/?ll=27.6816742,85.3173918&amp;q=Alice%20Conference%2C%20Bakhundole%20Road" target="_blank" rel="noopener">Apple Maps</a>
+    </p>
   </div>
 
   <div class="clock" id="clock" aria-label="Countdown">
@@ -279,8 +311,8 @@ footer{text-align:center;padding:40px 16px 90px}
 <section aria-labelledby="rsvp-h">
   <h2 class="en" id="rsvp-h">Please fill out the form and let us know</h2>
   <h2 class="ne">कृपया फारम भरी जानकारी दिनुहोला</h2>
-  <p class="sub en">We look forward to your gracious presence. Kindly reply by 8 December; once you confirm, we'll send you the time and venue on WhatsApp.</p>
-  <p class="sub ne">हजुरको गरिमामय उपस्थितिको प्रतीक्षामा छौं। मंसिर २२ (८ डिसेम्बर) भित्र जानकारी दिनुहोला। पुष्टि गरेपछि समय र स्थानको विवरण WhatsApp मार्फत पठाउनेछौं।</p>
+  <p class="sub en">We look forward to your gracious presence. Kindly reply by 8 December so we can welcome you warmly.</p>
+  <p class="sub ne">हजुरको गरिमामय उपस्थितिको प्रतीक्षामा छौं। मंसिर २२ (८ डिसेम्बर) भित्र जानकारी दिनुहोला।</p>
   <form id="rsvp" novalidate>
     <div>
       <label class="f" for="nm"><span class="en">Your name</span><span class="ne">हजुरको नाम</span></label>
@@ -299,7 +331,7 @@ footer{text-align:center;padding:40px 16px 90px}
       <a class="btn solid" id="wa-yes" href="#rsvp" rel="noopener"><span class="en">✓ I'll come</span><span class="ne">✓ अवश्य आउँछु</span></a>
       <a class="btn" id="wa-no" href="#rsvp" rel="noopener"><span class="en">Sorry, I can't come</span><span class="ne">माफ गर्नुहोला, आउन सक्दिनँ</span></a>
     </div>
-    <p class="thanks" id="thanks" hidden aria-live="polite"><span class="en">Thank you! Please press send in WhatsApp. We'll reply with the time and venue.</span><span class="ne">धन्यवाद! WhatsApp मा सन्देश पठाउनुहोला। हामी समय र स्थानको विवरण पठाउनेछौं।</span></p>
+    <p class="thanks" id="thanks" hidden aria-live="polite"><span class="en">Thank you! Please press send in WhatsApp. We look forward to seeing you.</span><span class="ne">धन्यवाद! WhatsApp मा सन्देश पठाउनुहोला। हजुरको प्रतीक्षामा छौं।</span></p>
     <p class="small" style="text-align:center;margin:0"><span class="en">Opens WhatsApp with your reply ready to send to Prasam.</span><span class="ne">हजुरको जवाफ तयार भएर WhatsApp खुल्नेछ, प्रसमलाई पठाउनुहोला।</span></p>
   </form>
 </section>
@@ -314,7 +346,11 @@ footer{text-align:center;padding:40px 16px 90px}
 
 <script>
 {
-const EVENT = Date.UTC(2026,11,12,18,15); // 13 Dec 2026, 00:00 Nepal time (start of the day)
+const EVENT = Date.UTC(2026,11,13,11,45); // 13 Dec 2026, 5:30 PM Nepal time
+const mapLink = document.getElementById("map-link");
+if (mapLink && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) {
+  mapLink.href = "https://maps.apple.com/?ll=27.6816742,85.3173918&q=Alice%20Conference%2C%20Bakhundole%20Road";
+}
 const root = document.documentElement;
 const ND = "०१२३४५६७८९";
 const toNe = s => String(s).replace(/\d/g, d => ND[d]);
