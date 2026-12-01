@@ -103,9 +103,6 @@ h1.ne i{font-style:normal;color:var(--blue);font-size:.72em;margin:0 .14em}
 .mapbar>span:first-child{color:var(--mute)}
 .mapgo{color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--sil)}
 .mapcard:hover .mapgo{border-bottom-color:var(--ink)}
-.mapalts{margin:9px 0 0;font-size:13px;color:var(--mute);display:flex;justify-content:center;gap:10px}
-.mapalts a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--hair)}
-.mapalts a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 
 .clock{display:flex;justify-content:center;gap:clamp(18px,5vw,48px);margin-top:clamp(44px,7vw,64px)}
 .clock div{min-width:3.2em}
@@ -255,21 +252,16 @@ footer{text-align:center;padding:40px 16px 90px}
   </div>
 
   <div class="mapwrap">
-    <a class="mapcard" id="map-link" href="https://maps.app.goo.gl/AikQReNskGCrdq6ZA" target="_blank" rel="noopener" aria-label="Open Alice Conference, Bakhundole Road in Maps">
+    <a class="mapcard" id="map-link" href="https://maps.app.goo.gl/AikQReNskGCrdq6ZA" target="_blank" rel="noopener" aria-label="Open Alice Conference, Bakhundole Road in Google Maps">
       <div class="mapframe">
         <iframe title="Map of Alice Conference, Bakhundole Road" src="https://www.openstreetmap.org/export/embed.html?bbox=85.3140,27.6792,85.3208,27.6841&amp;layer=mapnik&amp;marker=27.6816742,85.3173918" loading="lazy" tabindex="-1"></iframe>
         <span class="mapcover" aria-hidden="true"></span>
       </div>
       <div class="mapbar">
         <span><span class="en">Alice Conference · Bakhundole Road</span><span class="ne">एलिस कन्फरेन्स · बखुण्डोल रोड</span></span>
-        <span class="mapgo"><span class="en">Open in Maps ↗</span><span class="ne">नक्सामा खोल्नुहोस् ↗</span></span>
+        <span class="mapgo"><span class="en">Open in Google Maps ↗</span><span class="ne">Google Maps मा खोल्नुहोस् ↗</span></span>
       </div>
     </a>
-    <p class="mapalts">
-      <a href="https://maps.app.goo.gl/AikQReNskGCrdq6ZA" target="_blank" rel="noopener">Google Maps</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://maps.apple.com/?ll=27.6816742,85.3173918&amp;q=Alice%20Conference%2C%20Bakhundole%20Road" target="_blank" rel="noopener">Apple Maps</a>
-    </p>
   </div>
 
   <div class="clock" id="clock" aria-label="Countdown">
@@ -347,10 +339,6 @@ footer{text-align:center;padding:40px 16px 90px}
 <script>
 {
 const EVENT = Date.UTC(2026,11,13,11,45); // 13 Dec 2026, 5:30 PM Nepal time
-const mapLink = document.getElementById("map-link");
-if (mapLink && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) {
-  mapLink.href = "https://maps.apple.com/?ll=27.6816742,85.3173918&q=Alice%20Conference%2C%20Bakhundole%20Road";
-}
 const root = document.documentElement;
 const ND = "०१२३४५६७८९";
 const toNe = s => String(s).replace(/\d/g, d => ND[d]);
