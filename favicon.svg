@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="silver" x1="18%" y1="10%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#E4E7EC"/>
+      <stop offset="62%" stop-color="#B5BCC6"/>
+      <stop offset="100%" stop-color="#7F8794"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="34%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 57.5 C29.6 55.4 7 40.2 7 23.2 C7 14.3 13.9 8 21.8 8 C26.7 8 30.2 10.7 32 14.4 C33.8 10.7 37.3 8 42.2 8 C50.1 8 57 14.3 57 23.2 C57 40.2 34.4 55.4 32 57.5 Z"
+        fill="url(#silver)" stroke="#68707C" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M32 54.8 C29.5 52.7 9.5 38.6 9.5 23.2 C9.5 15.8 15.1 10.5 21.8 10.5 C26.1 10.5 29.4 13.1 32 17.4 C34.6 13.1 37.9 10.5 42.2 10.5 C48.9 10.5 54.5 15.8 54.5 23.2 C54.5 38.6 34.5 52.7 32 54.8 Z"
+        fill="url(#shine)"/>
+</svg>
