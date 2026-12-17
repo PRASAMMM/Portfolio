@@ -1,18 +1,17 @@
 /**
- * Single source of truth for every fact rendered on this site.
- *
- * Everything here is drawn from `public/Prasam-Pradhan-CV.pdf`. Nothing is
- * inferred, rounded up, or embellished — if a claim is not in the CV, it does
- * not belong in this file.
+ * Single source of truth for structured portfolio content.
+ * Grounded in verified LinkedIn profile details and CV records.
  */
 
 export const SITE_URL = "https://www.prasampradhan.name.np";
 
 export const person = {
   name: "Prasam Pradhan",
-  role: "Project Manager",
-  discipline: "Engineering Leadership & Delivery Ownership",
-  location: "Lalitpur, Nepal",
+  role: "MSc Business & Data Analytics",
+  headline:
+    "MSc Business & Data Analytics | Product Management | Business Intelligence | Data Analytics | Technology & Innovation",
+  discipline: "Product Management, Business Intelligence & Data Analytics",
+  location: "London, UK / Lalitpur, Nepal",
   email: "mailprasam7@gmail.com",
   phone: "+977 9845766662",
   phoneHref: "+9779845766662",
@@ -20,18 +19,55 @@ export const person = {
   github: "https://github.com/PRASAMMM",
   cv: "/Prasam-Pradhan-CV.pdf",
   cvFileName: "Prasam-Pradhan-CV.pdf",
-  currentCompany: "Revvlow Tech Pvt. Ltd.",
+  currentStatus: "Ravensbourne University London",
 } as const;
 
 export const hero = {
-  eyebrow: `${person.role} · ${person.location}`,
-  headline: "I own delivery end to end —",
-  headlineAccent: "from strategy to shipped product.",
+  eyebrow: `MSc Business & Data Analytics · ${person.location}`,
+  headline: "Turning ambiguity into",
+  headlineAccent: "measurable product delivery.",
   lede:
-    "Project manager with a Computer Science Engineering foundation. I lead and develop engineering teams, build the processes that let them do their best work, and stay accountable for outcomes rather than tasks.",
+    "Product Manager and Computer Science Engineering graduate pursuing an MSc in Business & Data Analytics in London. I bridge business strategy, analytics, and engineering execution — owning outcomes end to end.",
   supporting:
-    "Currently owning a consumer mobile product for the Nepalese market — scope, timeline, quality and the calls in between.",
+    "Previously led product delivery for Revvlow's multi-vendor marketplace, built Java/Spring Boot backend systems at PCS, and digitized warehouse workflows at Ncell.",
+  focusTags: [
+    "Product Management",
+    "Business Intelligence",
+    "Data Analytics",
+    "Technology & Innovation",
+  ],
 } as const;
+
+export type FocusPillar = {
+  index: string;
+  title: string;
+  description: string;
+};
+
+export const about = {
+  statement:
+    "My work sits at the intersection of product ownership, analytical rigour, and technical credibility — moving smoothly from stakeholder problem framing to shipped software and measurable operational gains.",
+  pillars: [
+    {
+      index: "01",
+      title: "Product & Delivery Ownership",
+      description:
+        "Translating ambiguous product goals into lean MVP roadmaps, sprint execution, and audit-ready delivery governance with 100% SLA adherence.",
+    },
+    {
+      index: "02",
+      title: "Business & Data Analytics",
+      description:
+        "Applying structured problem framing, AS-IS / TO-BE process modelling, and BI thinking to turn operational bottlenecks into clear, evidence-backed decisions.",
+    },
+    {
+      index: "03",
+      title: "Technical Grounding",
+      description:
+        "A B.Tech in Computer Science Engineering and hands-on Java / Spring Boot, OpenCV, and JavaScript experience keep architectural conversations grounded and practical.",
+    },
+  ] satisfies FocusPillar[],
+};
 
 export type Metric = {
   value: string;
@@ -40,32 +76,31 @@ export type Metric = {
   context: string;
 };
 
-/** Every figure below appears verbatim in the CV. */
 export const metrics: Metric[] = [
   {
     value: "NPR 5L+",
     label: "Operational cost eliminated",
     context:
-      "Independently led digital transformation at Ncell — roughly USD 3,700 removed from annual OPEX.",
+      "Led warehouse & GDN process digitalization at Ncell — roughly USD 3,700 removed from annual OPEX.",
   },
   {
     value: "100",
     unit: "%",
     label: "SLA adherence",
     context:
-      "Across all project phases at Revvlow, held through sprint planning and backlog prioritisation.",
+      "Maintained across all project phases at revvlow through structured sprint planning and backlog ownership.",
   },
   {
     value: "30",
     label: "Largest team led",
     context:
-      "International Relations Committee at graVITas, VIT's flagship international technical festival.",
+      "International Relations Committee at graVITas (2025), alongside a 25-member team at Riviera, VIT University.",
   },
   {
     value: "Zero",
     label: "Missed deadlines",
     context:
-      "Across a full mobile product lifecycle — ideation and stakeholder alignment through to milestone delivery.",
+      "Across a full multi-vendor marketplace product lifecycle from discovery and roadmap through delivery.",
   },
 ];
 
@@ -73,87 +108,102 @@ export type Role = {
   id: string;
   title: string;
   company: string;
+  employmentType: string;
+  location: string;
   period: string;
   from: string;
   to: string;
-  current?: boolean;
   summary: string;
-  owned: string[];
-  led: string[];
-  delivered: string[];
-  stack: string[];
+  highlights: string[];
+  skills: string[];
 };
 
 export const experience: Role[] = [
   {
     id: "revvlow",
     title: "Project Manager",
-    company: "Revvlow Tech Pvt. Ltd.",
-    period: "Mar 2026 — Present",
+    company: "revvlow",
+    employmentType: "Full-time",
+    location: "Pulchowk, Lalitpur",
+    period: "Mar 2026 – Aug 2026",
     from: "2026-03",
-    to: "",
-    current: true,
+    to: "2026-08",
     summary:
-      "Full accountability for a consumer mobile application from concept through launch — the final point of decision for the product, the team and the timeline.",
-    owned: [
-      "End-to-end delivery of a consumer mobile application for the Nepalese market: scope, timeline and quality.",
-      "Product and delivery strategy, including sprint planning and backlog prioritisation in Jira.",
-      "Project documentation, risk registers and delivery trackers in Confluence — audit-ready at every stage of the SDLC.",
+      "Managed end-to-end product development and delivery for Revvlow, a multi-vendor marketplace platform — holding scope, timeline, quality, and stakeholder alignment.",
+    highlights: [
+      "Owned product and delivery strategy, sprint planning, and backlog prioritisation in Jira alongside Confluence risk registers and delivery trackers.",
+      "Turned ambiguous early requirements into a lean MVP roadmap backed by user research and weekly stakeholder reviews.",
+      "Mentored engineers on technical ownership and code quality, maintaining 100% SLA adherence across all delivery phases.",
     ],
-    led: [
-      "A cross-functional engineering team, mentoring developers on technical decision-making, code quality and ownership habits.",
-      "Weekly stakeholder reviews as the single point of accountability for capacity, risk and delivery status.",
-    ],
-    delivered: [
-      "100% SLA adherence across all project phases.",
-      "Team workflows and accountability structures built from the ground up, raising delivery velocity.",
-      "An ambiguous requirement set turned into a lean, high-impact MVP roadmap driven by user research and stakeholder input.",
-    ],
-    stack: ["Jira", "Confluence", "Agile / Scrum", "Roadmapping", "SLA Management"],
+    skills: ["Project Management", "Agile Methodologies", "Jira", "Confluence", "Roadmapping"],
   },
   {
     id: "pcs",
-    title: "Software Development Intern",
-    company: "Professional Computer Systems",
-    period: "Dec 2025 — Mar 2026",
+    title: "Junior Java Developer",
+    company: "Professional Computer System P.Ltd (PCS)",
+    employmentType: "Internship",
+    location: "Lalitpur, Nepal",
+    period: "Dec 2025 – Apr 2026",
     from: "2025-12",
-    to: "2026-03",
+    to: "2026-04",
     summary:
-      "Hands-on enterprise delivery on Java projects — the technical grounding behind how I now lead a team.",
-    owned: [
-      "Features across the full Software Development Lifecycle on Java-based enterprise projects, from requirements through deployment.",
-      "Defect resolution ahead of release, driving QA testing and debugging rather than waiting on assignment.",
+      "Hands-on Java-based backend development using Spring Boot to build scalable enterprise applications across the full Software Development Lifecycle.",
+    highlights: [
+      "Implemented and maintained backend features with Java and Spring Boot on enterprise delivery timelines.",
+      "Translated client requirements into clear technical specifications and resolved pre-release defects through proactive QA and debugging.",
     ],
-    led: [
-      "The translation layer between client requirements and the development team, converting ambiguous asks into clear technical specifications.",
+    skills: ["Java", "Spring Boot", "SDLC", "Agile", "Requirements Analysis"],
+  },
+  {
+    id: "riviera",
+    title: "Special Event Manager",
+    company: "Riviera, VIT University",
+    employmentType: "Seasonal",
+    location: "Vellore, India",
+    period: "Jan 2025 – Mar 2025",
+    from: "2025-01",
+    to: "2025-03",
+    summary:
+      "Appointed Manager of the Special Guest Care Committee (selected from 20+ candidates), leading a 25-member team in coordination with senior university leadership.",
+    highlights: [
+      "Directed logistics, scheduling, hospitality workflows, and on-ground execution across multiple high-volume festival days.",
+      "Managed real-time escalation and cross-committee coordination under tight operational deadlines.",
     ],
-    delivered: [
-      "Own workstreams held to defined timelines within an Agile team, contributing across sprint ceremonies.",
-      "Enterprise delivery instincts built under the mentorship of a senior Java developer.",
+    skills: ["Team Leadership", "Stakeholder Management", "Operations"],
+  },
+  {
+    id: "gravitas-2024",
+    title: "Special Event Coordinator",
+    company: "graVITas VIT Vellore",
+    employmentType: "Seasonal",
+    location: "Vellore, India",
+    period: "Aug 2024 – Oct 2024",
+    from: "2024-08",
+    to: "2024-10",
+    summary:
+      "Coordinated planning, stakeholder communication, and on-site delivery for VIT University's flagship international technical festival.",
+    highlights: [
+      "Managed cross-team communication and presentation briefings across transport and logistics workstreams.",
+      "Recognised for consistent execution and progressed to Special Event Manager the following year.",
     ],
-    stack: ["Java", "SDLC", "Agile", "QA & Debugging", "Requirements Analysis"],
+    skills: ["Communication", "Presentation Skills", "Event Coordination"],
   },
   {
     id: "ncell",
-    title: "Technical Business Analyst Intern",
+    title: "Business Analyst",
     company: "Ncell",
-    period: "May 2024 — Jul 2024",
-    from: "2024-05",
+    employmentType: "Internship",
+    location: "Kathmandu, Nepal",
+    period: "Jun 2024 – Jul 2024",
+    from: "2024-06",
     to: "2024-07",
     summary:
-      "An independently owned digital transformation initiative inside one of Nepal's largest telecom operators.",
-    owned: [
-      "A digital transformation initiative end to end, from problem framing through to adoption by the operations team.",
+      "Contributed to warehouse process digitalization and developed implementation plans for transitioning from manual to digital workflows, including digitizing the manual GDN (Goods Dispatch Note) process.",
+    highlights: [
+      "Conducted stakeholder interviews and AS-IS / TO-BE workflow mapping across IT and operations units to eliminate manual bottlenecks.",
+      "Built digitalization prototypes and workflow documentation adopted by operations, removing NPR 5L+ (~USD 3,700) in annual OPEX.",
     ],
-    led: [
-      "Workflow analysis and stakeholder interviews to document AS-IS processes, surface inefficiencies and design optimised TO-BE workflows.",
-      "Coordination across technical and business units — gathering requirements, aligning priorities and driving execution to agreed timelines.",
-    ],
-    delivered: [
-      "Over NPR 5 Lakhs (~USD 3,700) of operational expenditure removed.",
-      "Business requirement documents and workflow optimisation reports adopted directly by the operations team.",
-    ],
-    stack: ["Business Analysis", "Process Design", "BRDs", "Stakeholder Interviews", "Data Analysis"],
+    skills: ["OpenCV", "JavaScript", "Business Analysis", "Process Digitalization", "BRDs"],
   },
 ];
 
@@ -167,161 +217,48 @@ export type CaseStudy = {
   problem: string;
   approach: string[];
   outcome: string;
-  outcomeMetric?: { value: string; label: string };
+  outcomeMetric: { value: string; label: string };
   tags: string[];
 };
 
 export const work: CaseStudy[] = [
   {
-    id: "mobile-nepal",
+    id: "revvlow-marketplace",
     index: "01",
-    title: "Consumer Mobile Application",
-    org: "Revvlow Tech Pvt. Ltd.",
+    title: "Revvlow Multi-Vendor Marketplace",
+    org: "revvlow · Pulchowk, Lalitpur",
     year: "2026",
-    kind: "Product ownership & delivery",
+    kind: "End-to-end product management & delivery",
     problem:
-      "A consumer mobile product for the Nepalese market, starting from an ambiguous requirement set and no established delivery process.",
+      "Launching a multi-vendor marketplace platform for the Nepalese market from an ambiguous early scope without established sprint governance or delivery workflows.",
     approach: [
-      "Set product and delivery strategy, translating user research and stakeholder input into a lean MVP roadmap.",
-      "Built the team's workflows and accountability structures from scratch, giving engineers clear ownership of their components instead of ticket-by-ticket work.",
-      "Ran sprint planning and backlog prioritisation in Jira, and weekly stakeholder reviews covering capacity, risk and delivery status.",
-      "Mentored developers on technical decision-making and code quality so they could operate independently.",
+      "Defined product and delivery strategy, turning user research and stakeholder goals into a lean, phased MVP roadmap.",
+      "Built team workflows, Jira sprint cadences, and Confluence risk registers from the ground up with clear developer ownership.",
+      "Led weekly capacity, risk, and delivery reviews while mentoring engineers on decision-making and code quality.",
     ],
     outcome:
-      "Roadmap milestones held with 100% SLA adherence across all project phases, with blockers resolved directly rather than escalated.",
+      "Delivered every roadmap milestone with 100% SLA adherence across all project phases and zero missed deadlines.",
     outcomeMetric: { value: "100%", label: "SLA adherence" },
-    tags: ["Product Strategy", "Engineering Leadership", "Sprint Planning", "Stakeholder Management"],
+    tags: ["Product Management", "Multi-Vendor Marketplace", "Agile / Scrum", "Jira & Confluence"],
   },
   {
-    id: "ncell-transformation",
+    id: "ncell-gdn-digitalization",
     index: "02",
-    title: "Digital Operations Transformation",
-    org: "Ncell",
+    title: "Warehouse & GDN Process Digitalization",
+    org: "Ncell · Kathmandu, Nepal",
     year: "2024",
-    kind: "Business analysis & process redesign",
+    kind: "Business analysis & workflow transformation",
     problem:
-      "Manual operational processes were absorbing time and budget across departments, with no documented view of where the cost actually sat.",
+      "Paper-heavy warehouse workflows — notably the manual Goods Dispatch Note (GDN) process — absorbed operational budget and slowed cross-unit handoffs.",
     approach: [
-      "Ran stakeholder interviews and workflow analysis to document the AS-IS process and locate the inefficiencies.",
-      "Designed optimised TO-BE workflows that removed manual steps rather than digitising them as-is.",
-      "Coordinated technical and business units to align priorities and drive execution to agreed timelines.",
-      "Produced business requirement documents and workflow optimisation reports for the operations team.",
+      "Interviewed stakeholders across IT and warehouse operations to map AS-IS workflows and isolate manual friction points.",
+      "Designed optimised TO-BE digital workflows and actionable implementation plans rather than lifting broken paper steps.",
+      "Digitized the manual GDN workflow using JavaScript and OpenCV-assisted tooling, backed by clear Business Requirement Documents.",
     ],
     outcome:
-      "Manual processes eliminated and workflow efficiency improved across departments. The documentation was adopted directly by operations, and the cost saving was recognised by operations leadership.",
+      "Eliminated manual GDN bottlenecks and removed over NPR 5 Lakhs (~USD 3,700) in annual operational expenditure, adopted directly by operations.",
     outcomeMetric: { value: "NPR 5L+", label: "OPEX removed" },
-    tags: ["Digital Transformation", "AS-IS / TO-BE", "BRDs", "Cross-functional Alignment"],
-  },
-];
-
-/**
- * Academic work carried over from the previous version of this site. Kept
- * deliberately factual — it is not on the CV and has no public artefact to
- * link to.
- */
-export const academicProject = {
-  title: "Multimodal Dementia Detection",
-  context: "Academic project · Vellore Institute of Technology",
-  description:
-    "An application combining multiple data modalities to assess the type and severity of dementia in patients, with role-based user authentication.",
-  tags: ["Python", "Next.js"],
-} as const;
-
-export type LeadershipRole = {
-  id: string;
-  event: string;
-  role: string;
-  committee: string;
-  period: string;
-  teamSize?: number;
-  points: string[];
-};
-
-export const leadership: LeadershipRole[] = [
-  {
-    id: "gravitas-ir",
-    event: "graVITas, VIT University",
-    role: "Special Event Manager",
-    committee: "International Relations Committee",
-    period: "Aug — Oct 2025",
-    teamSize: 30,
-    points: [
-      "Led a team of 30 for VIT's flagship international technical festival, owning coordination with partner universities globally.",
-      "Managed stakeholder relationships across multiple institutions simultaneously — cross-cultural negotiation and partnership management.",
-    ],
-  },
-  {
-    id: "riviera",
-    event: "Riviera, VIT University",
-    role: "Special Event Manager",
-    committee: "Special Guest Care Committee",
-    period: "Jan — Mar 2025",
-    teamSize: 25,
-    points: [
-      "Selected from 20+ candidates to lead a committee at VIT's flagship cultural festival, one of Asia's largest university events.",
-      "Held a team of 25 accountable for logistics, scheduling and on-ground execution across multiple event days.",
-    ],
-  },
-  {
-    id: "gravitas-logistics",
-    event: "graVITas, VIT University",
-    role: "Special Event Coordinator",
-    committee: "Transport & Logistics Committee",
-    period: "Aug — Oct 2024",
-    points: [
-      "Coordinated event operations across planning, communication and on-site delivery for VIT's international technical symposium.",
-      "Progressed to a managerial role the following year on consistent performance; recognised with a Certificate of Recognition.",
-    ],
-  },
-];
-
-export type CapabilityGroup = {
-  id: string;
-  title: string;
-  caption: string;
-  items: string[];
-};
-
-export const capabilities: CapabilityGroup[] = [
-  {
-    id: "leadership",
-    title: "Leadership",
-    caption: "How teams get built and held",
-    items: [
-      "Team Leadership & Mentoring",
-      "Engineering Talent Development",
-      "Ownership & Accountability",
-      "Delivery Strategy",
-    ],
-  },
-  {
-    id: "delivery",
-    title: "Delivery",
-    caption: "How work reaches production",
-    items: [
-      "Agile / Scrum",
-      "Sprint Planning & Delivery",
-      "SLA & Capacity Management",
-      "Requirements Gathering",
-      "Stakeholder Management",
-    ],
-  },
-  {
-    id: "business",
-    title: "Tools & Business",
-    caption: "How decisions get evidenced",
-    items: [
-      "Jira & Confluence",
-      "Process Documentation",
-      "Business Analysis",
-      "Data Analysis (Excel / Sheets)",
-    ],
-  },
-  {
-    id: "technical",
-    title: "Technical",
-    caption: "How I stay credible with engineers",
-    items: ["Java", "Python", "HTML / CSS", "Software Development Lifecycle"],
+    tags: ["Digital Transformation", "GDN Digitalization", "OpenCV", "JavaScript", "BRDs"],
   },
 ];
 
@@ -330,6 +267,7 @@ export type Education = {
   institution: string;
   qualification: string;
   detail?: string;
+  highlight?: string;
   location: string;
   period: string;
   primary?: boolean;
@@ -337,28 +275,137 @@ export type Education = {
 
 export const education: Education[] = [
   {
+    id: "ravensbourne",
+    institution: "Ravensbourne University London",
+    qualification: "MSc, Business and Data Analytics",
+    highlight: "Student Course Representative · Students' Parliament · Student Leadership & Representation",
+    location: "London, UK",
+    period: "Sep 2026 – Sep 2027",
+    primary: true,
+  },
+  {
     id: "vit",
     institution: "Vellore Institute of Technology",
-    qualification: "Bachelor of Technology",
-    detail: "Computer Science Engineering",
+    qualification: "B.Tech, Computer Science Engineering",
     location: "Vellore, India",
-    period: "2022 — 2026",
-    primary: true,
+    period: "Aug 2022 – Jul 2026",
   },
   {
     id: "kws",
     institution: "Kathmandu World School",
-    qualification: "Higher Secondary (NEB +2)",
-    detail: "Science",
+    qualification: "High School Diploma, Science",
     location: "Nepal",
-    period: "2019 — 2021",
+    period: "Aug 2019 – Aug 2021",
   },
   {
     id: "gems",
-    institution: "GEMS School",
+    institution: "GEMS Institute of Higher Education",
     qualification: "Secondary Education Examination (SEE)",
     location: "Lalitpur, Nepal",
-    period: "2019",
+    period: "Feb 2019",
+  },
+];
+
+export type LeadershipRole = {
+  id: string;
+  title: string;
+  organisation: string;
+  period: string;
+  metric?: { value: string; label: string };
+  summary: string;
+};
+
+export const leadership: LeadershipRole[] = [
+  {
+    id: "ravensbourne-parliament",
+    title: "Student Course Representative — Students' Parliament",
+    organisation: "Ravensbourne University London",
+    period: "2026 – 2027",
+    summary:
+      "Representing MSc Business & Data Analytics cohorts in academic governance, feedback loops, and student leadership forums.",
+  },
+  {
+    id: "gravitas-ir",
+    title: "Special Event Manager — International Relations",
+    organisation: "graVITas, VIT University",
+    period: "Aug – Oct 2025",
+    metric: { value: "30", label: "Team led" },
+    summary:
+      "Directed a 30-member committee managing international university partnerships and multi-institution stakeholder coordination.",
+  },
+  {
+    id: "riviera-guest-care",
+    title: "Special Event Manager — Special Guest Care",
+    organisation: "Riviera, VIT University",
+    period: "Jan – Mar 2025",
+    metric: { value: "25", label: "Team led" },
+    summary:
+      "Selected from 20+ candidates to lead a 25-member hospitality and operations team alongside senior university leadership.",
+  },
+];
+
+export type CapabilityGroup = {
+  id: string;
+  title: string;
+  items: string[];
+};
+
+export const capabilities: CapabilityGroup[] = [
+  {
+    id: "product",
+    title: "Product & Strategy",
+    items: [
+      "Product Ownership & Roadmapping",
+      "Agile / Scrum & Sprint Planning",
+      "SLA & Risk Governance",
+      "Stakeholder Alignment",
+    ],
+  },
+  {
+    id: "analytics",
+    title: "Analytics & BI",
+    items: [
+      "Business Intelligence",
+      "Data Analytics",
+      "AS-IS / TO-BE Process Design",
+      "Business Requirement Docs (BRDs)",
+    ],
+  },
+  {
+    id: "engineering",
+    title: "Engineering & Tools",
+    items: ["Java & Spring Boot", "JavaScript", "OpenCV & Python", "Jira & Confluence"],
+  },
+];
+
+export type Recommendation = {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+};
+
+export const recommendations: Recommendation[] = [
+  {
+    id: "irfan-ahmed",
+    name: "Irfan Ahmed",
+    role: "Founder @EyeInteractionLtd · Lecturer in Solent and Ulster University · UNICEF Award Recipient · IEEE Research Author",
+    quote:
+      "Prasam has the mindset of a true leader. He takes ownership, thinks independently and knows how to turn ideas into action. He brings out the best in people and isn't afraid to take on difficult challenges. I'd gladly work with him again.",
+  },
+  {
+    id: "jay-prakash-das",
+    name: "Jay Prakash Das",
+    role: "Engineering/Software Development Manager · Registered Scrum Master™ (RSM) · Digital Transformation, Service Delivery & Operation · Solution Architect",
+    quote:
+      "I had the opportunity to work with Prasam, who demonstrated excellent analytical skills and the ability to collaborate effectively with various stakeholders to address their pain points. As an intern team member in the IT department at Ncell, he successfully digitized the manual GDN (Goods Dispatch Note) process...",
+  },
+  {
+    id: "abhishek-shrestha",
+    name: "Abhishek Krishna Shrestha",
+    role: "Research Lead",
+    quote:
+      "Prasam was great to work with, a person with good energy and even better at coming up with ideas for creative problems. Excelled at maintaining relations and managing tasks.",
   },
 ];
 
@@ -371,10 +418,10 @@ export const languages = [
 export type NavItem = { id: string; label: string };
 
 export const navItems: NavItem[] = [
-  { id: "impact", label: "Impact" },
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
-  { id: "leadership", label: "Leadership" },
-  { id: "capabilities", label: "Capabilities" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "recommendations", label: "Endorsements" },
   { id: "contact", label: "Contact" },
 ];

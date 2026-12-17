@@ -1,10 +1,10 @@
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
-import { academicProject, work, type CaseStudy } from "@/content/profile";
+import { work, type CaseStudy } from "@/content/profile";
 
 function CaseStudyEntry({ study }: { study: CaseStudy }) {
   return (
-    <article className="border-t border-line py-10 sm:py-12 lg:py-16">
+    <article className="border-t border-line py-10 sm:py-12 lg:py-14">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <header className="lg:col-span-4">
           <p className="eyebrow tabular-nums text-accent">{study.index}</p>
@@ -14,19 +14,17 @@ function CaseStudyEntry({ study }: { study: CaseStudy }) {
           </p>
           <p className="mt-1 text-[0.8125rem] text-fg-subtle">{study.kind}</p>
 
-          {study.outcomeMetric && (
-            <div className="mt-7 inline-flex flex-col border-l-2 border-accent pl-4">
-              <span className="display text-3xl text-accent sm:text-4xl">
-                {study.outcomeMetric.value}
-              </span>
-              <span className="mt-1 text-[0.75rem] uppercase tracking-[0.14em] text-fg-subtle">
-                {study.outcomeMetric.label}
-              </span>
-            </div>
-          )}
+          <div className="mt-7 inline-flex flex-col border-l-2 border-accent pl-4">
+            <span className="display text-3xl text-accent sm:text-4xl">
+              {study.outcomeMetric.value}
+            </span>
+            <span className="mt-1 text-[0.75rem] uppercase tracking-[0.14em] text-fg-subtle">
+              {study.outcomeMetric.label}
+            </span>
+          </div>
         </header>
 
-        <div className="grid gap-8 lg:col-span-8">
+        <div className="grid gap-7 lg:col-span-8">
           <div>
             <h4 className="eyebrow border-b border-line pb-2 text-fg-muted">
               The problem
@@ -49,7 +47,7 @@ function CaseStudyEntry({ study }: { study: CaseStudy }) {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[0.875rem] leading-relaxed text-fg-subtle">
+                  <span className="text-[0.875rem] leading-relaxed text-fg-muted">
                     {step}
                   </span>
                 </li>
@@ -70,7 +68,7 @@ function CaseStudyEntry({ study }: { study: CaseStudy }) {
             {study.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded border border-line px-2.5 py-1 text-[0.6875rem] text-fg-subtle"
+                className="rounded border border-line bg-bg px-2.5 py-1 text-[0.6875rem] text-fg-subtle"
               >
                 {tag}
               </li>
@@ -85,11 +83,12 @@ function CaseStudyEntry({ study }: { study: CaseStudy }) {
 export function Work() {
   return (
     <Section
-      id="work"
-      index="02"
-      title="Selected work"
-      intro="Two pieces of work where I held the outcome, not just the plan — one product built from nothing, one process rebuilt to cost less."
+      id="projects"
+      index="03"
+      title="Selected projects"
+      intro="Two flagship engagements where I held the outcome end to end — one multi-vendor platform shipped from zero, one operational workflow rebuilt to cut cost."
       bleed="sunken"
+      className="border-y border-line"
     >
       <div className="border-b border-line">
         {work.map((study) => (
@@ -97,37 +96,6 @@ export function Work() {
             <CaseStudyEntry study={study} />
           </Reveal>
         ))}
-
-        <Reveal>
-          <article className="border-t border-line py-10 sm:py-12">
-            <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-4">
-                <p className="eyebrow text-fg-subtle">Also</p>
-                <h3 className="mt-3 text-lg font-semibold text-fg">
-                  {academicProject.title}
-                </h3>
-                <p className="mt-2 text-[0.8125rem] text-fg-subtle">
-                  {academicProject.context}
-                </p>
-              </div>
-              <div className="lg:col-span-8">
-                <p className="max-w-prose text-[0.9375rem] leading-relaxed text-fg-muted">
-                  {academicProject.description}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {academicProject.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded border border-line px-2.5 py-1 text-[0.6875rem] text-fg-subtle"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </article>
-        </Reveal>
       </div>
     </Section>
   );

@@ -18,7 +18,7 @@ export function Footer() {
           </p>
         </div>
 
-        <ul className="flex items-center gap-5">
+        <ul className="flex items-center gap-4">
           {links.map(({ href, label, Icon, external }) => (
             <li key={label}>
               <a

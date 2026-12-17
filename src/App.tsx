@@ -1,10 +1,10 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Impact } from "@/components/Impact";
+import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Work } from "@/components/Work";
-import { Leadership } from "@/components/Leadership";
 import { Capabilities } from "@/components/Capabilities";
+import { Recommendations } from "@/components/Recommendations";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
@@ -14,11 +14,11 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <Impact />
+        <About />
         <Experience />
         <Work />
-        <Leadership />
         <Capabilities />
+        <Recommendations />
         <Contact />
       </main>
       <Footer />

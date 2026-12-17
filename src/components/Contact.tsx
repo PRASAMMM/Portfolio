@@ -1,5 +1,15 @@
 import { useState, type FormEvent } from "react";
-import { ArrowDownToLine, ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Action } from "@/components/Action";
 import { cn } from "@/lib/utils";
@@ -11,16 +21,16 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldClass =
   "w-full rounded border border-line bg-bg px-3.5 py-3 text-[0.9375rem] text-fg " +
-  "placeholder:text-fg-subtle/70 transition-colors duration-300 " +
+  "placeholder:text-fg-subtle/75 transition-colors duration-300 " +
   "hover:border-line-strong focus:border-accent focus:outline-none " +
   "focus-visible:outline-none";
 
-const labelClass = "mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-fg-subtle";
+const labelClass =
+  "mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-fg-subtle";
 
 const details = [
-  { Icon: Mail, label: "Email", value: person.email, href: `mailto:${person.email}` },
   { Icon: Phone, label: "Phone", value: person.phone, href: `tel:${person.phoneHref}` },
-  { Icon: MapPin, label: "Based in", value: person.location, href: null },
+  { Icon: MapPin, label: "Locations", value: person.location, href: null },
 ];
 
 const profiles = [
@@ -30,6 +40,17 @@ const profiles = [
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(person.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard API unavailable in non-secure contexts.
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,7 +76,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="section scroll-mt-24 border-t border-line"
+      className="section scroll-mt-24"
     >
       <div className="shell">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
@@ -64,25 +85,65 @@ export function Contact() {
             <Reveal>
               <p className="eyebrow flex items-center gap-3">
                 <span aria-hidden="true" className="h-px w-8 bg-accent" />
-                Contact
+                Contact Me
               </p>
 
               <h2
                 id="contact-title"
                 className="display mt-6 text-display-lg text-fg"
               >
-                Let's talk about
+                Let's build something
                 <br />
-                <em className="italic text-accent">what you need shipped.</em>
+                <em className="italic text-accent">clear and measurable.</em>
               </h2>
 
               <p className="mt-6 max-w-prose text-[0.9375rem] leading-relaxed text-fg-muted sm:text-base">
-                Open to project management, delivery and technical program roles — and
-                to conversations with teams who need someone accountable for the
-                outcome.
+                Open to Product Management, Business Intelligence, Data Analytics, and
+                technology leadership conversations across London, Lalitpur, and remote
+                teams.
               </p>
 
               <dl className="mt-10 space-y-5 border-t border-line pt-8">
+                {/* Email row with mailto + copy action */}
+                <div className="flex items-start gap-4">
+                  <Mail
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-1 flex-none text-accent-dim"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">
+                      Email
+                    </dt>
+                    <dd className="mt-1 flex flex-wrap items-center gap-3 text-[0.9375rem] text-fg">
+                      <a
+                        href={`mailto:${person.email}`}
+                        className="link-underline break-all hover:text-accent"
+                      >
+                        {person.email}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        aria-label="Copy email address"
+                        className="inline-flex items-center gap-1.5 rounded border border-line px-2.5 py-1 text-[0.75rem] text-fg-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                      >
+                        {copied ? (
+                          <>
+                            <Check size={12} aria-hidden="true" className="text-accent" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={12} aria-hidden="true" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </dd>
+                  </div>
+                </div>
+
                 {details.map(({ Icon, label, value, href }) => (
                   <div key={label} className="flex items-start gap-4">
                     <Icon
@@ -151,9 +212,9 @@ export function Contact() {
                 onSubmit={handleSubmit}
                 className="border border-line bg-bg-raised p-6 sm:p-8 lg:p-9"
               >
-                <h3 className="text-sm font-semibold text-fg">Send a message</h3>
+                <h3 className="text-base font-semibold text-fg">Send a message</h3>
                 <p className="mt-1.5 text-[0.8125rem] text-fg-subtle">
-                  Goes straight to my inbox. I reply to everything relevant.
+                  Delivered directly to my inbox — I reply promptly.
                 </p>
 
                 <div className="mt-7 grid gap-5">
@@ -197,7 +258,7 @@ export function Contact() {
                       name="subject"
                       type="text"
                       required
-                      placeholder="Role, project or introduction"
+                      placeholder="Role, collaboration or analytics inquiry"
                       className={fieldClass}
                     />
                   </div>
@@ -211,7 +272,7 @@ export function Contact() {
                       name="message"
                       rows={5}
                       required
-                      placeholder="A few lines on what you're working on."
+                      placeholder="Tell me a little about what you're working on."
                       className={cn(fieldClass, "resize-y")}
                     />
                   </div>
@@ -231,7 +292,7 @@ export function Contact() {
                     aria-live="polite"
                     className={cn(
                       "text-[0.8125rem]",
-                      status === "error" ? "text-red-400" : "text-fg-subtle",
+                      status === "error" ? "text-red-500" : "text-fg-subtle",
                     )}
                   >
                     {status === "sent" &&

@@ -13,12 +13,12 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="grain relative overflow-hidden pt-32 sm:pt-36 lg:pt-44"
+      className="grain relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
     >
       <div className="shell relative z-10">
         <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Copy */}
-          <div className="lg:col-span-7 xl:col-span-7">
+          <div className="lg:col-span-7">
             <p className="eyebrow flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-accent" />
               {hero.eyebrow}
@@ -26,7 +26,7 @@ export function Hero() {
 
             <h1 className="mt-6 sm:mt-8">
               <span className="sr-only">
-                {person.name} — {person.role}, {person.discipline}
+                {person.name} — {person.headline}
               </span>
               <span
                 aria-hidden="true"
@@ -38,24 +38,39 @@ export function Hero() {
               </span>
             </h1>
 
-            <p className="mt-8 max-w-prose text-base leading-relaxed text-fg-muted sm:text-lg sm:leading-[1.7]">
+            <p className="mt-7 max-w-prose text-base leading-relaxed text-fg-muted sm:text-lg sm:leading-[1.7]">
               {hero.lede}
             </p>
-            <p className="mt-4 max-w-prose text-base leading-relaxed text-fg-subtle sm:text-[1.0625rem]">
+            <p className="mt-3.5 max-w-prose text-[0.9375rem] leading-relaxed text-fg-subtle sm:text-base">
               {hero.supporting}
             </p>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Action href="#experience" variant="solid">
-                View experience
+            {/* Discipline tags */}
+            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Core disciplines">
+              {hero.focusTags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded border border-line bg-bg-raised px-3 py-1 text-[0.75rem] font-medium text-fg-muted"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Action href="#contact" variant="solid">
+                Get in touch
                 <ArrowRight
                   size={16}
                   aria-hidden="true"
                   className="transition-transform duration-300 ease-out group-hover:translate-x-1"
                 />
               </Action>
-              <Action href="#work" variant="outline">
-                Selected work
+              <Action href="#experience" variant="outline">
+                Experience
+              </Action>
+              <Action href="#projects" variant="outline">
+                Selected projects
               </Action>
               <Action
                 href={person.cv}
@@ -68,7 +83,7 @@ export function Hero() {
               </Action>
             </div>
 
-            <ul className="mt-12 flex items-center gap-6 border-t border-line pt-6">
+            <ul className="mt-10 flex items-center gap-6 border-t border-line pt-6">
               {socials.map(({ href, label, Icon, external }) => (
                 <li key={label}>
                   <a
@@ -79,8 +94,7 @@ export function Hero() {
                     className="inline-flex items-center gap-2 text-[0.8125rem] text-fg-subtle transition-colors duration-300 hover:text-accent"
                   >
                     <Icon size={16} aria-hidden="true" />
-                    <span className="hidden sm:inline">{label}</span>
-                    <span className="sr-only sm:hidden">{label}</span>
+                    <span>{label}</span>
                   </a>
                 </li>
               ))}
@@ -100,14 +114,14 @@ export function Hero() {
                   src="/prasam-portrait.jpg"
                   width={1000}
                   height={1250}
-                  alt={`${person.name}, ${person.role} at ${person.currentCompany}`}
+                  alt={`${person.name}, ${person.role} at ${person.currentStatus}`}
                   fetchPriority="high"
                   decoding="async"
-                  className="relative w-full rounded object-cover grayscale-[0.35] transition-[filter] duration-700 ease-out hover:grayscale-0"
+                  className="relative w-full rounded object-cover grayscale-[0.25] transition-[filter] duration-700 ease-out hover:grayscale-0"
                 />
               </picture>
-              <figcaption className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle">
-                <span>{person.currentCompany}</span>
+              <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">
+                <span>{person.currentStatus}</span>
                 <span>{person.location}</span>
               </figcaption>
             </figure>

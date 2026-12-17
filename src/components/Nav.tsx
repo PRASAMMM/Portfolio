@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { Menu, X, ArrowDownToLine } from "lucide-react";
+import { ArrowDownToLine, Menu, Moon, Sun, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navItems, person } from "@/content/profile";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { useTheme } from "@/hooks/useTheme";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const ids = useMemo(() => navItems.map((item) => item.id), []);
   const active = useActiveSection(ids);
@@ -18,7 +20,6 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock the page while the mobile sheet is open, and close it on Escape.
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
@@ -46,7 +47,7 @@ export function Nav() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ease-out",
           scrolled
-            ? "border-b border-line bg-bg/80 backdrop-blur-xl"
+            ? "border-b border-line bg-bg/85 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
         )}
       >
@@ -63,7 +64,7 @@ export function Nav() {
               className="flex items-baseline gap-2.5 text-fg transition-colors hover:text-accent"
             >
               <span className="display text-xl leading-none sm:text-[1.375rem]">
-                Prasam Pradhan
+                {person.name}
               </span>
               <span
                 aria-hidden="true"
@@ -88,7 +89,7 @@ export function Nav() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute -bottom-0.5 left-0 h-px bg-accent transition-all duration-400 ease-out",
+                        "absolute -bottom-0.5 left-0 h-px bg-accent transition-all duration-300 ease-out",
                         active === item.id ? "w-full" : "w-0",
                       )}
                     />
@@ -98,6 +99,20 @@ export function Nav() {
             </ul>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                title={theme === "dark" ? "Light mode" : "Dark mode"}
+                className="inline-flex h-9 w-9 items-center justify-center rounded border border-line-strong text-fg-muted transition-colors duration-300 hover:border-accent hover:text-accent"
+              >
+                {theme === "dark" ? (
+                  <Sun size={15} aria-hidden="true" />
+                ) : (
+                  <Moon size={15} aria-hidden="true" />
+                )}
+              </button>
+
               <a
                 href={person.cv}
                 download={person.cvFileName}
@@ -113,7 +128,7 @@ export function Nav() {
                 aria-expanded={open}
                 aria-controls="mobile-nav"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="inline-flex h-10 w-10 items-center justify-center rounded border border-line-strong text-fg transition-colors hover:border-accent hover:text-accent lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded border border-line-strong text-fg transition-colors hover:border-accent hover:text-accent lg:hidden"
               >
                 {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
               </button>
@@ -122,7 +137,6 @@ export function Nav() {
         </div>
       </header>
 
-      {/* Mobile sheet — full-height, generous targets, not a squeezed desktop menu. */}
       <div
         id="mobile-nav"
         hidden={!open}
@@ -135,7 +149,7 @@ export function Nav() {
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 py-5 text-fg transition-colors hover:text-accent"
+                  className="flex items-baseline gap-4 py-4 text-fg transition-colors hover:text-accent"
                 >
                   <span className="eyebrow tabular-nums text-accent">
                     {String(i + 1).padStart(2, "0")}
@@ -146,7 +160,7 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="mt-auto flex flex-col gap-3 pt-10">
+          <div className="mt-auto flex flex-col gap-3 pt-8">
             <a
               href={person.cv}
               download={person.cvFileName}

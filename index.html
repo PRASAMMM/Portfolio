@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e0d0c" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#faf8f4" />
+    <meta name="color-scheme" content="light dark" />
 
-    <title>Prasam Pradhan — Project Manager | Engineering Leadership &amp; Delivery</title>
+    <title>Prasam Pradhan — MSc Business &amp; Data Analytics | Product &amp; BI</title>
     <meta
       name="description"
-      content="Project Manager owning end-to-end delivery of a consumer mobile product in Nepal. Computer Science Engineering background, engineering team leadership, and NPR 5+ Lakhs of operational cost removed at Ncell."
+      content="Prasam Pradhan — MSc Business & Data Analytics candidate in London. Product Management, Business Intelligence, Data Analytics, and Technology & Innovation."
     />
     <meta name="author" content="Prasam Pradhan" />
     <link rel="canonical" href="https://www.prasampradhan.name.np/" />
@@ -17,7 +17,26 @@
     <link rel="icon" type="image/png" href="/pp.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Fonts: preconnect so the display face is not a render-blocking round trip -->
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#0e0d0c" : "#faf8f4");
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -27,18 +46,18 @@
     <meta property="og:url" content="https://www.prasampradhan.name.np/" />
     <meta
       property="og:title"
-      content="Prasam Pradhan — Project Manager | Engineering Leadership &amp; Delivery"
+      content="Prasam Pradhan — MSc Business &amp; Data Analytics | Product Management &amp; BI"
     />
     <meta
       property="og:description"
-      content="Owning delivery end to end, from strategy to shipped product. Engineering team leadership, 100% SLA adherence, NPR 5+ Lakhs of operational cost removed."
+      content="MSc Business & Data Analytics at Ravensbourne University London. Product Management, Business Intelligence, Data Analytics, and Technology & Innovation."
     />
     <meta property="og:image" content="https://www.prasampradhan.name.np/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Prasam Pradhan — Project Manager. I own delivery end to end, from strategy to shipped product."
+      content="Prasam Pradhan — MSc Business & Data Analytics | Product Management & BI"
     />
     <meta property="profile:first_name" content="Prasam" />
     <meta property="profile:last_name" content="Pradhan" />
@@ -47,11 +66,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Prasam Pradhan — Project Manager | Engineering Leadership &amp; Delivery"
+      content="Prasam Pradhan — MSc Business &amp; Data Analytics | Product Management &amp; BI"
     />
     <meta
       name="twitter:description"
-      content="Owning delivery end to end, from strategy to shipped product. Engineering team leadership, 100% SLA adherence, NPR 5+ Lakhs of operational cost removed."
+      content="MSc Business & Data Analytics at Ravensbourne University London. Product Management, Business Intelligence, Data Analytics, and Technology & Innovation."
     />
     <meta name="twitter:image" content="https://www.prasampradhan.name.np/og-image.png" />
 
@@ -62,28 +81,30 @@
         "name": "Prasam Pradhan",
         "url": "https://www.prasampradhan.name.np/",
         "image": "https://www.prasampradhan.name.np/prasam-portrait.jpg",
-        "jobTitle": "Project Manager",
+        "jobTitle": "MSc Business & Data Analytics | Product Manager",
         "email": "mailto:mailprasam7@gmail.com",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Lalitpur",
-          "addressCountry": "NP"
+          "addressLocality": "London",
+          "addressCountry": "GB"
         },
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Revvlow Tech Pvt. Ltd."
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Vellore Institute of Technology"
-        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Ravensbourne University London"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Vellore Institute of Technology"
+          }
+        ],
         "knowsAbout": [
-          "Project Management",
-          "Engineering Leadership",
-          "Delivery Management",
-          "Agile and Scrum",
+          "Product Management",
+          "Business Intelligence",
+          "Data Analytics",
+          "Agile Methodologies",
           "Business Analysis",
-          "Stakeholder Management"
+          "Java & Spring Boot"
         ],
         "sameAs": [
           "https://www.linkedin.com/in/prasam-pradhan-65b181252/",
