@@ -1,132 +1,321 @@
-import { ArrowDownToLine, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
-import { Action } from "@/components/Action";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, Download } from "lucide-react";
 import { hero, person } from "@/content/profile";
+import { prefersReducedMotion } from "@/lib/motion";
 
-const socials = [
-  { href: person.linkedin, label: "LinkedIn", Icon: Linkedin, external: true },
-  { href: person.github, label: "GitHub", Icon: Github, external: true },
-  { href: `mailto:${person.email}`, label: "Email", Icon: Mail, external: false },
-];
+const COLUMNS = ["Backlog", "In progress", "Review", "Shipped"] as const;
+
+type Ticket = {
+  // wander position (normalised 0..1 of canvas) and velocity
+  wx: number;
+  wy: number;
+  vx: number;
+  vy: number;
+  // rendered position + size
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rank: number;
+};
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** Which column a ticket sits in at board progress b (0 = all backlog, 1 = all shipped). */
+function columnFor(rank: number, b: number) {
+  if (b <= 0) return 0;
+  return Math.max(0, Math.min(3, Math.floor((b * 1.5 - rank * 0.5) * 4)));
+}
+
+function readColors() {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    ink: s.getPropertyValue("--ink").trim() || "#121a33",
+    cobalt: s.getPropertyValue("--cobalt").trim() || "#2747e0",
+    sticky: s.getPropertyValue("--sticky").trim() || "#f4c430",
+  };
+}
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [counts, setCounts] = useState<number[]>([0, 0, 0, 0]);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const board = boardRef.current;
+    const section = sectionRef.current;
+    if (!canvas || !board || !section) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduced = prefersReducedMotion();
+    let colors = readColors();
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let tickets: Ticket[] = [];
+    let perRow = 3;
+    let cardW = 20;
+    let cardH = 10;
+    const gap = 5;
+    let colRects: { x: number; y: number; w: number; h: number }[] = [];
+    const mouse = { x: -9999, y: -9999 };
+    let raf = 0;
+    let lastCounts = "";
+    let lastP = -1;
+
+    const build = (n: number) => {
+      tickets = Array.from({ length: n }, (_, i) => {
+        const wx = Math.random();
+        const wy = Math.random();
+        return {
+          wx,
+          wy,
+          vx: (Math.random() - 0.5) * 0.0016,
+          vy: (Math.random() - 0.5) * 0.0016,
+          x: wx * width,
+          y: wy * height,
+          w: 5,
+          h: 5,
+          rank: (i * 0.6180339887) % 1, // golden-ratio spread so columns mix naturally
+        };
+      });
+    };
+
+    const layout = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const n = width < 900 ? 54 : 96;
+      if (tickets.length !== n) build(n);
+
+      const b = board.getBoundingClientRect();
+      const cols = Array.from(board.querySelectorAll<HTMLElement>(".board-col"));
+      colRects = cols.map((c) => {
+        const r = c.getBoundingClientRect();
+        const head = c.querySelector<HTMLElement>(".board-head");
+        const headH = (head ? head.offsetHeight : 20) + 14;
+        return {
+          x: r.left - rect.left + 6,
+          y: r.top - rect.top + headH,
+          w: r.width - 12,
+          h: r.height - headH - 6,
+        };
+      });
+      if (colRects.length !== 4 || b.width === 0) return;
+
+      // Fit every ticket into a single column (worst case: all in Backlog).
+      const cw = colRects[0].w;
+      const ch = colRects[0].h;
+      for (perRow = 2; perRow <= 10; perRow++) {
+        cardW = (cw - gap * (perRow - 1)) / perRow;
+        cardH = Math.min(cardW * 0.62, 26);
+        const rows = Math.ceil(n / perRow);
+        if (rows * (cardH + gap) <= ch) break;
+      }
+    };
+
+    const scrollProgress = () => {
+      if (reduced) return 0.62;
+      const r = section.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      if (total <= 0) return 0.62;
+      return clamp(-r.top / total);
+    };
+
+    const frame = () => {
+      const p = scrollProgress();
+      const settle = ease(clamp(p / 0.28)); // chaos -> board
+      const b = clamp((p - 0.3) / 0.62); // backlog -> shipped
+
+      // Assign columns and slots.
+      const slotCount = [0, 0, 0, 0];
+      const assigned = tickets.map((t) => {
+        const col = settle < 1 ? 0 : columnFor(t.rank, b);
+        return { col, slot: slotCount[col]++ };
+      });
+
+      ctx.clearRect(0, 0, width, height);
+
+      tickets.forEach((t, i) => {
+        // Wander
+        if (!reduced) {
+          t.wx += t.vx;
+          t.wy += t.vy;
+          if (t.wx < 0 || t.wx > 1) t.vx *= -1;
+          if (t.wy < 0 || t.wy > 1) t.vy *= -1;
+        }
+        let wxp = t.wx * width;
+        let wyp = t.wy * height;
+        // Cursor pushes loose ideas around
+        const dx = wxp - mouse.x;
+        const dy = wyp - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 140 * 140 && settle < 1) {
+          const f = (1 - Math.sqrt(d2) / 140) * 60 * (1 - settle);
+          const d = Math.sqrt(d2) || 1;
+          wxp += (dx / d) * f;
+          wyp += (dy / d) * f;
+        }
+
+        const { col, slot } = assigned[i];
+        const c = colRects[col];
+        let tx = wxp;
+        let ty = wyp;
+        if (c) {
+          const sx = c.x + (slot % perRow) * (cardW + gap);
+          const sy = c.y + Math.floor(slot / perRow) * (cardH + gap);
+          tx = wxp + (sx - wxp) * settle;
+          ty = wyp + (sy - wyp) * settle;
+        }
+        const tw = 7 + (cardW - 7) * settle;
+        const th = 7 + (cardH - 7) * settle;
+
+        const k = reduced ? 1 : 0.14;
+        t.x += (tx - t.x) * k;
+        t.y += (ty - t.y) * k;
+        t.w += (tw - t.w) * k;
+        t.h += (th - t.h) * k;
+
+        let fill = colors.ink;
+        let alpha = 0.42 + 0.08 * settle;
+        if (settle >= 1) {
+          if (col === 3) {
+            fill = colors.cobalt;
+            alpha = 1;
+          } else if (col === 1) {
+            fill = colors.sticky;
+            alpha = 1;
+          } else if (col === 2) {
+            alpha = 0.7;
+          }
+        }
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = fill;
+        const r = Math.min(t.w, t.h) / 2 - (Math.min(t.w, t.h) / 2 - 3) * settle;
+        ctx.beginPath();
+        ctx.roundRect(t.x, t.y, t.w, t.h, Math.max(1.5, r));
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      const key = slotCount.join(",");
+      if (settle >= 1 && key !== lastCounts) {
+        lastCounts = key;
+        setCounts([...slotCount]);
+      } else if (settle < 1 && lastCounts !== "chaos") {
+        lastCounts = "chaos";
+        setCounts([0, 0, 0, 0]);
+      }
+      const rp = Math.round(p * 100) / 100;
+      if (rp !== lastP) {
+        lastP = rp;
+        setProgress(rp);
+      }
+
+      if (!reduced) raf = requestAnimationFrame(frame);
+    };
+
+    layout();
+    frame();
+    if (reduced) {
+      // Run a few frames so tickets land in place.
+      for (let i = 0; i < 2; i++) frame();
+    }
+
+    const onResize = () => {
+      layout();
+      if (reduced) frame();
+    };
+    const onMove = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    };
+    const onLeave = () => {
+      mouse.x = mouse.y = -9999;
+    };
+    const themeObserver = new MutationObserver(() => {
+      colors = readColors();
+      if (reduced) frame();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    const ro = new ResizeObserver(onResize);
+    ro.observe(canvas);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      themeObserver.disconnect();
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
+  const total = counts.reduce((a, b) => a + b, 0);
+  const activeCol = total === 0 ? -1 : counts.findIndex((c, i) => c > 0 && counts.slice(i + 1).every((x) => x === 0));
+
   return (
-    <section
-      id="top"
-      aria-label="Introduction"
-      className="grain relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
-    >
-      <div className="shell relative z-10">
-        <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Copy */}
-          <div className="lg:col-span-7">
-            <p className="eyebrow flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-accent" />
-              {hero.eyebrow}
+    <section ref={sectionRef} className="hero" aria-labelledby="hero-title">
+      <div className="hero-sticky">
+        <canvas ref={canvasRef} aria-hidden="true" />
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <p className="hero-name">
+              {person.name}, product manager in {person.location.split(" / ")[0]}
             </p>
-
-            <h1 className="mt-6 sm:mt-8">
-              <span className="sr-only">
-                {person.name} — {person.headline}
-              </span>
-              <span
-                aria-hidden="true"
-                className="display block text-display-xl text-fg"
-              >
-                {hero.headline}
-                <br />
-                <em className="italic text-accent">{hero.headlineAccent}</em>
-              </span>
+            <h1 id="hero-title" className="hero-title">
+              {hero.headline} {hero.headlineAccent}
             </h1>
-
-            <p className="mt-7 max-w-prose text-base leading-relaxed text-fg-muted sm:text-lg sm:leading-[1.7]">
-              {hero.lede}
-            </p>
-            <p className="mt-3.5 max-w-prose text-[0.9375rem] leading-relaxed text-fg-subtle sm:text-base">
-              {hero.supporting}
-            </p>
-
-            {/* Discipline tags */}
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Core disciplines">
-              {hero.focusTags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded border border-line bg-bg-raised px-3 py-1 text-[0.75rem] font-medium text-fg-muted"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Action href="#contact" variant="solid">
-                Get in touch
-                <ArrowRight
-                  size={16}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 ease-out group-hover:translate-x-1"
-                />
-              </Action>
-              <Action href="#experience" variant="outline">
-                Experience
-              </Action>
-              <Action href="#projects" variant="outline">
-                Selected projects
-              </Action>
-              <Action
-                href={person.cv}
-                download={person.cvFileName}
-                variant="ghost"
-                className="border-line-strong sm:border-transparent"
-              >
-                <ArrowDownToLine size={16} aria-hidden="true" />
+            <p className="hero-lede">{hero.lede}</p>
+            <div className="hero-cta">
+              <a className="btn btn-primary" href="#projects">
+                See the work
+              </a>
+              <a className="btn" href={person.cv} download={person.cvFileName}>
+                <Download size={17} aria-hidden="true" />
                 Download CV
-              </Action>
+              </a>
             </div>
-
-            <ul className="mt-10 flex items-center gap-6 border-t border-line pt-6">
-              {socials.map(({ href, label, Icon, external }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...(external
-                      ? { target: "_blank", rel: "noreferrer noopener" }
-                      : {})}
-                    className="inline-flex items-center gap-2 text-[0.8125rem] text-fg-subtle transition-colors duration-300 hover:text-accent"
-                  >
-                    <Icon size={16} aria-hidden="true" />
-                    <span>{label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Portrait */}
-          <div className="lg:col-span-5 xl:col-span-4 xl:col-start-9">
-            <figure className="relative mx-auto max-w-[19rem] sm:max-w-[21rem] lg:mx-0 lg:max-w-none">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-px rounded bg-gradient-to-b from-accent/25 to-transparent"
-              />
-              <picture>
-                <source srcSet="/prasam-portrait.webp" type="image/webp" />
-                <img
-                  src="/prasam-portrait.jpg"
-                  width={1000}
-                  height={1250}
-                  alt={`${person.name}, ${person.role} at ${person.currentStatus}`}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="relative w-full rounded object-cover grayscale-[0.25] transition-[filter] duration-700 ease-out hover:grayscale-0"
-                />
-              </picture>
-              <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">
-                <span>{person.currentStatus}</span>
-                <span>{person.location}</span>
-              </figcaption>
-            </figure>
+          <div
+            ref={boardRef}
+            className="board"
+            role="img"
+            aria-label="A board of tickets moving from backlog to shipped as you scroll"
+          >
+            {COLUMNS.map((name, i) => (
+              <div key={name} className="board-col" data-active={i === activeCol}>
+                <div className="board-head">
+                  <span>{name}</span>
+                  <b className="num">{total === 0 ? "–" : counts[i]}</b>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
+        <p className="hero-hint" style={{ opacity: progress > 0.9 ? 0 : 1 }} aria-hidden="true">
+          {progress < 0.28 ? (
+            <>
+              <ArrowDown size={14} /> Scroll to sort the backlog
+            </>
+          ) : (
+            "Keep going to ship it"
+          )}
+        </p>
       </div>
     </section>
   );

@@ -1,61 +1,49 @@
-import { Section } from "@/components/Section";
-import { Reveal } from "@/components/Reveal";
-import { about, metrics } from "@/content/profile";
+import { about, metrics, person, hero } from "@/content/profile";
 
 export function About() {
   return (
-    <Section
-      id="about"
-      index="01"
-      title="About & focus"
-      intro={about.statement}
-      bleed="sunken"
-      className="border-y border-line"
-    >
-      {/* Focus pillars */}
-      <div className="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-        {about.pillars.map((pillar, i) => (
-          <Reveal key={pillar.index} delay={i * 70}>
-            <div className="flex h-full flex-col bg-bg-sunken p-6 sm:p-7 lg:p-8">
-              <span className="eyebrow tabular-nums text-accent">{pillar.index}</span>
-              <h3 className="mt-3 text-base font-semibold text-fg sm:text-lg">
-                {pillar.title}
-              </h3>
-              <p className="mt-2.5 text-[0.875rem] leading-relaxed text-fg-muted">
-                {pillar.description}
-              </p>
+    <section id="about" className="section">
+      <div className="wrap">
+        <div className="about-grid">
+          <div>
+            <div className="section-head">
+              <h2 className="h2">Strategy, data and engineering in one seat.</h2>
             </div>
-          </Reveal>
-        ))}
-      </div>
+            <p className="about-statement">{about.statement}</p>
+            <p className="sub" style={{ marginTop: "1.25rem" }}>
+              {hero.supporting}
+            </p>
+            <div className="pillars">
+              {about.pillars.map((p) => (
+                <div key={p.title} className="pillar">
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <figure className="portrait">
+            <picture>
+              <source srcSet="/prasam-portrait.webp" type="image/webp" />
+              <img src="/prasam-portrait.jpg" alt={`Portrait of ${person.name}`} loading="lazy" width={680} height={850} />
+            </picture>
+            <figcaption>Now: MSc Business &amp; Data Analytics at {person.currentStatus}.</figcaption>
+          </figure>
+        </div>
 
-      {/* Measured outcomes */}
-      <div className="mt-12 sm:mt-14">
-        <Reveal>
-          <p className="eyebrow mb-6 text-fg-subtle">Measured outcomes</p>
-        </Reveal>
-
-        <dl className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
-          {metrics.map((metric, i) => (
-            <Reveal key={metric.label} delay={i * 60}>
-              <div className="flex h-full flex-col bg-bg-raised p-6 sm:p-7">
-                <dt className="order-2 mt-3.5 text-sm font-medium text-fg">
-                  {metric.label}
-                </dt>
-                <dd className="order-1">
-                  <span className="display text-metric text-accent">
-                    {metric.value}
-                    {metric.unit && <span className="text-[0.7em]">{metric.unit}</span>}
-                  </span>
-                </dd>
-                <dd className="order-3 mt-2 text-[0.8125rem] leading-relaxed text-fg-subtle">
-                  {metric.context}
-                </dd>
+        <div className="metrics">
+          {metrics.map((m) => (
+            <div key={m.label} className="metric">
+              <div className="metric-value num">
+                {m.value}
+                {m.unit}
               </div>
-            </Reveal>
+              <div className="metric-label">{m.label}</div>
+              <p>{m.context}</p>
+            </div>
           ))}
-        </dl>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

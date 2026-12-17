@@ -1,102 +1,88 @@
-import { Section } from "@/components/Section";
-import { Reveal } from "@/components/Reveal";
+import { useState } from "react";
 import { work, type CaseStudy } from "@/content/profile";
 
-function CaseStudyEntry({ study }: { study: CaseStudy }) {
+const STEPS = ["Problem", "Approach", "Outcome"] as const;
+
+function Case({ study }: { study: CaseStudy }) {
+  const [step, setStep] = useState(0);
+  const id = study.id;
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") setStep((s) => (s + 1) % 3);
+    if (e.key === "ArrowLeft") setStep((s) => (s + 2) % 3);
+  };
+
   return (
-    <article className="border-t border-line py-10 sm:py-12 lg:py-14">
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-        <header className="lg:col-span-4">
-          <p className="eyebrow tabular-nums text-accent">{study.index}</p>
-          <h3 className="display mt-3 text-display-md text-fg">{study.title}</h3>
-          <p className="mt-3 text-sm text-fg-muted">
-            {study.org} · {study.year}
-          </p>
-          <p className="mt-1 text-[0.8125rem] text-fg-subtle">{study.kind}</p>
+    <article className="case" aria-labelledby={`${id}-title`}>
+      <div className="case-top">
+        <span className="meta">
+          {study.org} · <span className="num">{study.year}</span>
+        </span>
+        <h3 id={`${id}-title`}>{study.title}</h3>
+        <span className="meta">{study.kind}</span>
+      </div>
 
-          <div className="mt-7 inline-flex flex-col border-l-2 border-accent pl-4">
-            <span className="display text-3xl text-accent sm:text-4xl">
-              {study.outcomeMetric.value}
-            </span>
-            <span className="mt-1 text-[0.75rem] uppercase tracking-[0.14em] text-fg-subtle">
-              {study.outcomeMetric.label}
-            </span>
-          </div>
-        </header>
+      <div className="steps" role="tablist" aria-label={`${study.title} story`} onKeyDown={onKey}>
+        {STEPS.map((s, i) => (
+          <button
+            key={s}
+            role="tab"
+            id={`${id}-tab-${i}`}
+            aria-selected={step === i}
+            aria-controls={`${id}-panel`}
+            tabIndex={step === i ? 0 : -1}
+            onClick={() => setStep(i)}
+          >
+            {i + 1}. {s}
+          </button>
+        ))}
+      </div>
 
-        <div className="grid gap-7 lg:col-span-8">
-          <div>
-            <h4 className="eyebrow border-b border-line pb-2 text-fg-muted">
-              The problem
-            </h4>
-            <p className="mt-3 max-w-prose text-[0.9375rem] leading-relaxed text-fg">
-              {study.problem}
-            </p>
-          </div>
-
-          <div>
-            <h4 className="eyebrow border-b border-line pb-2 text-fg-muted">
-              What I did
-            </h4>
-            <ol className="mt-4 space-y-3">
-              {study.approach.map((step, i) => (
-                <li key={step} className="flex gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex-none text-[0.6875rem] tabular-nums text-accent-dim"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-[0.875rem] leading-relaxed text-fg-muted">
-                    {step}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div>
-            <h4 className="eyebrow border-b border-line pb-2 text-fg-muted">
-              Outcome
-            </h4>
-            <p className="mt-3 max-w-prose text-[0.9375rem] leading-relaxed text-fg">
-              {study.outcome}
-            </p>
-          </div>
-
-          <ul className="flex flex-wrap gap-1.5">
-            {study.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded border border-line bg-bg px-2.5 py-1 text-[0.6875rem] text-fg-subtle"
-              >
-                {tag}
+      <div key={step} id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${step}`} className="step-panel">
+        {step === 0 && <p>{study.problem}</p>}
+        {step === 1 && (
+          <ol>
+            {study.approach.map((a) => (
+              <li key={a}>
+                <span>{a}</span>
               </li>
             ))}
-          </ul>
-        </div>
+          </ol>
+        )}
+        {step === 2 && (
+          <div className="outcome">
+            <div className="outcome-metric num">
+              {study.outcomeMetric.value}
+              <small>{study.outcomeMetric.label}</small>
+            </div>
+            <p>{study.outcome}</p>
+          </div>
+        )}
       </div>
+
+      <ul className="chips" aria-label="Topics">
+        {study.tags.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
     </article>
   );
 }
 
 export function Work() {
   return (
-    <Section
-      id="projects"
-      index="03"
-      title="Selected projects"
-      intro="Two flagship engagements where I held the outcome end to end — one multi-vendor platform shipped from zero, one operational workflow rebuilt to cut cost."
-      bleed="sunken"
-      className="border-y border-line"
-    >
-      <div className="border-b border-line">
-        {work.map((study) => (
-          <Reveal key={study.id}>
-            <CaseStudyEntry study={study} />
-          </Reveal>
-        ))}
+    <section id="projects" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="h2">Two projects, start to finish.</h2>
+          <p className="sub">Step through each one: what was broken, what I did, and what changed.</p>
+        </div>
+        <div className="cases">
+          {work.map((s) => (
+            <Case key={s.id} study={s} />
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -1,6 +1,8 @@
 # prasampradhan.name.np
 
-Personal site for **Prasam Pradhan** — Project Manager, engineering leadership and delivery ownership.
+Personal site for **Prasam Pradhan**: product, BI and data analytics.
+
+The hero is a canvas Kanban board: scattered ideas sort into a backlog and ship as you scroll. Experience is an interactive Gantt chart, projects step through problem → approach → outcome, and ⌘K / Ctrl K opens a quick-actions menu (also the mobile menu).
 
 Live at [www.prasampradhan.name.np](https://www.prasampradhan.name.np).
 
