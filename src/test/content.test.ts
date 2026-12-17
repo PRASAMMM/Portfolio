@@ -35,7 +35,7 @@ describe("about and metrics", () => {
   });
 
   it("gives every metric context", () => {
-    expect(metrics.map((m) => m.value)).toEqual(["NPR 5L+", "100", "30", "Zero"]);
+    expect(metrics.map((m) => m.value)).toEqual(["NPR 5L+", "30"]);
     for (const metric of metrics) {
       expect(metric.context.length).toBeGreaterThan(30);
     }

@@ -274,7 +274,7 @@ export function Hero() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="hero-name">
-              {person.name}, product manager in {person.location.split(" / ")[0]}
+              {person.name}, MSc Business &amp; Data Analytics
             </p>
             <h1 id="hero-title" className="hero-title">
               {hero.headline} {hero.headlineAccent}

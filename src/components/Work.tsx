@@ -51,10 +51,12 @@ function Case({ study }: { study: CaseStudy }) {
         )}
         {step === 2 && (
           <div className="outcome">
-            <div className="outcome-metric num">
-              {study.outcomeMetric.value}
-              <small>{study.outcomeMetric.label}</small>
-            </div>
+            {study.outcomeMetric && (
+              <div className="outcome-metric num">
+                {study.outcomeMetric.value}
+                <small>{study.outcomeMetric.label}</small>
+              </div>
+            )}
             <p>{study.outcome}</p>
           </div>
         )}

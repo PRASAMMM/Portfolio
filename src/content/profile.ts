@@ -52,7 +52,7 @@ export const about = {
       index: "01",
       title: "Product & Delivery Ownership",
       description:
-        "Translating ambiguous product goals into lean MVP roadmaps, sprint execution, and audit-ready delivery governance with 100% SLA adherence.",
+        "Translating ambiguous product goals into lean MVP roadmaps, sprint execution, and audit-ready delivery governance.",
     },
     {
       index: "02",
@@ -84,23 +84,10 @@ export const metrics: Metric[] = [
       "Led warehouse & GDN process digitalization at Ncell — roughly USD 3,700 removed from annual OPEX.",
   },
   {
-    value: "100",
-    unit: "%",
-    label: "SLA adherence",
-    context:
-      "Maintained across all project phases at revvlow through structured sprint planning and backlog ownership.",
-  },
-  {
     value: "30",
     label: "Largest team led",
     context:
       "International Relations Committee at graVITas (2025), alongside a 25-member team at Riviera, VIT University.",
-  },
-  {
-    value: "Zero",
-    label: "Missed deadlines",
-    context:
-      "Across a full multi-vendor marketplace product lifecycle from discovery and roadmap through delivery.",
   },
 ];
 
@@ -133,7 +120,7 @@ export const experience: Role[] = [
     highlights: [
       "Owned product and delivery strategy, sprint planning, and backlog prioritisation in Jira alongside Confluence risk registers and delivery trackers.",
       "Turned ambiguous early requirements into a lean MVP roadmap backed by user research and weekly stakeholder reviews.",
-      "Mentored engineers on technical ownership and code quality, maintaining 100% SLA adherence across all delivery phases.",
+      "Mentored engineers on technical ownership, decision-making and code quality.",
     ],
     skills: ["Project Management", "Agile Methodologies", "Jira", "Confluence", "Roadmapping"],
   },
@@ -217,7 +204,7 @@ export type CaseStudy = {
   problem: string;
   approach: string[];
   outcome: string;
-  outcomeMetric: { value: string; label: string };
+  outcomeMetric?: { value: string; label: string };
   tags: string[];
 };
 
@@ -237,8 +224,7 @@ export const work: CaseStudy[] = [
       "Led weekly capacity, risk, and delivery reviews while mentoring engineers on decision-making and code quality.",
     ],
     outcome:
-      "Delivered every roadmap milestone with 100% SLA adherence across all project phases and zero missed deadlines.",
-    outcomeMetric: { value: "100%", label: "SLA adherence" },
+      "Took the marketplace from an ambiguous early scope to a phased MVP roadmap, with sprint governance, risk tracking and clear developer ownership in place.",
     tags: ["Product Management", "Multi-Vendor Marketplace", "Agile / Scrum", "Jira & Confluence"],
   },
   {
@@ -357,7 +343,7 @@ export const capabilities: CapabilityGroup[] = [
     items: [
       "Product Ownership & Roadmapping",
       "Agile / Scrum & Sprint Planning",
-      "SLA & Risk Governance",
+      "Risk & Delivery Governance",
       "Stakeholder Alignment",
     ],
   },
